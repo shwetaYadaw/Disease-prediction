@@ -79,3 +79,27 @@ python infer.py
 ```
 
 **NOTE:** ***This project is for demo purposes only. For any symptoms/disease, please refer to a Doctor.***
+
+## Deployment (Render)
+
+To deploy this project as a web service on Render:
+
+1. Create a new Web Service on Render and connect your repository.
+2. Set the build command to:
+
+```
+pip install -r requirements.txt
+```
+
+3. Set the start command to:
+
+```
+gunicorn app:app
+```
+
+4. Ensure the `saved_model` folder is present in the repository (it contains pre-trained models). The service exposes:
+- `GET /health` — health check
+- `POST /predict` — JSON body: `{ "symptoms": ["itching","red_sore_around_nose"] }` or `{ "symptoms": {"itching":1, "red_sore_around_nose":1} }`
+
+The endpoint returns `{ "prediction": "DiseaseName" }`.
+
